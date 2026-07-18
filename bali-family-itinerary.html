@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bali, December — Family Trip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --jungle:#12332A;
+    --jungle-deep:#0C2620;
+    --gold:#E3A94C;
+    --coral:#E8654F;
+    --teal:#3E8C93;
+    --sand:#F3EBDA;
+    --sand-dim:#E7DBC2;
+    --ink:#132420;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(227,169,76,0.35), transparent 55%),
+      radial-gradient(ellipse at 90% 110%, rgba(62,140,147,0.4), transparent 55%),
+      var(--jungle);
+    color:var(--sand);
+    padding: 4.5rem 6vw 3.5rem;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(115deg, rgba(243,235,218,0.035) 0px, rgba(243,235,218,0.035) 1px, transparent 1px, transparent 14px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.22em;
+    color:var(--gold);
+    font-weight:600;
+    margin-bottom:1rem;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 6.5vw, 5rem);
+    font-style:italic;
+    font-weight:500;
+    line-height:0.98;
+    max-width:16ch;
+  }
+  .hero h1 em{
+    font-style:normal;
+    font-weight:300;
+    color:rgba(243,235,218,0.55);
+  }
+  .hero-sub{
+    margin-top:1.3rem;
+    max-width:46ch;
+    font-size:1.05rem;
+    color:rgba(243,235,218,0.78);
+  }
+  .hero-stats{
+    display:flex;
+    flex-wrap:wrap;
+    gap:2.5rem;
+    margin-top:2.8rem;
+    padding-top:2rem;
+    border-top:1px solid rgba(243,235,218,0.18);
+  }
+  .stat-num{
+    font-family:'Fraunces', serif;
+    font-size:2.1rem;
+    color:var(--gold);
+    line-height:1;
+  }
+  .stat-label{
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:rgba(243,235,218,0.6);
+    margin-top:0.35rem;
+  }
+
+  /* ---------- REGION NAV ---------- */
+  .region-nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--sand);
+    border-bottom:1px solid var(--sand-dim);
+    display:flex;
+    gap:0.5rem;
+    padding:0.9rem 6vw;
+    overflow-x:auto;
+  }
+  .region-nav a{
+    text-decoration:none;
+    font-size:0.85rem;
+    font-weight:600;
+    padding:0.5rem 1rem;
+    border-radius:100px;
+    white-space:nowrap;
+    border:1px solid var(--sand-dim);
+    color:var(--jungle);
+    transition:background 0.15s ease, color 0.15s ease;
+  }
+  .region-nav a:hover{ background:var(--jungle); color:var(--sand); }
+
+  /* ---------- JOURNEY ROUTE (signature element) ---------- */
+  .route{
+    padding:4rem 6vw 1rem;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .route-head{ max-width:56ch; margin-bottom:2.5rem; }
+  .route-head h2{ font-size:clamp(1.7rem,3vw,2.3rem); font-weight:500; }
+  .route-head p{ margin-top:0.6rem; color:#4b5b53; }
+  .route-svg{ width:100%; height:auto; }
+  .route-region-label{ font-family:'Fraunces',serif; font-size:1.05rem; font-weight:600; fill:var(--jungle); }
+  .route-region-sub{ font-family:'Work Sans',sans-serif; font-size:0.72rem; fill:#6b7d73; letter-spacing:0.03em; }
+  .route-day-chip{ font-family:'Work Sans',sans-serif; font-size:0.68rem; font-weight:600; fill:var(--sand); }
+
+  /* ---------- DAY SECTIONS ---------- */
+  .day-section{ padding:1.5rem 6vw; max-width:1100px; margin:0 auto; }
+  .region-heading{
+    display:flex; align-items:baseline; gap:1rem;
+    padding: 3rem 0 1.5rem;
+    border-top:1px solid var(--sand-dim);
+    margin-top:1rem;
+  }
+  .region-heading:first-child{ border-top:none; margin-top:0; }
+  .region-heading h2{ font-size:clamp(1.8rem,3.4vw,2.6rem); font-weight:500; }
+  .region-heading span{ font-size:0.85rem; color:#7a8b81; font-weight:500; }
+
+  .day-card{
+    display:grid;
+    grid-template-columns:110px 1fr;
+    gap:1.8rem;
+    padding:1.8rem 0;
+    border-top:1px dashed var(--sand-dim);
+  }
+  .day-card:first-of-type{ border-top:none; }
+  .day-marker{
+    display:flex; flex-direction:column; gap:0.2rem;
+  }
+  .day-marker .num{
+    font-family:'Fraunces',serif;
+    font-size:2.4rem;
+    font-weight:600;
+    color:var(--coral);
+    line-height:1;
+  }
+  .day-marker .lbl{
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:#8a9a90;
+    font-weight:600;
+  }
+  .day-title{
+    font-size:1.3rem;
+    font-weight:500;
+    margin-bottom:0.7rem;
+  }
+  .day-items{ display:flex; flex-direction:column; gap:0.65rem; }
+  .item{
+    display:grid;
+    grid-template-columns:74px 1fr;
+    gap:0.9rem;
+    font-size:0.94rem;
+  }
+  .item .time{
+    color:var(--teal);
+    font-weight:600;
+    font-size:0.78rem;
+    padding-top:0.15rem;
+  }
+  .item .desc b{ font-weight:600; }
+  .kid-tag{
+    display:inline-block;
+    font-size:0.68rem;
+    font-weight:700;
+    color:var(--jungle);
+    background:rgba(227,169,76,0.35);
+    padding:0.1rem 0.5rem;
+    border-radius:100px;
+    margin-left:0.4rem;
+    vertical-align:middle;
+    letter-spacing:0.02em;
+  }
+  .day-note{
+    margin-top:0.9rem;
+    font-size:0.85rem;
+    color:#6b7d73;
+    font-style:italic;
+    border-left:2px solid var(--gold);
+    padding-left:0.8rem;
+  }
+
+  /* ---------- TIPS ---------- */
+  .tips{
+    background:var(--jungle-deep);
+    color:var(--sand);
+    padding:4.5rem 6vw;
+    margin-top:3rem;
+  }
+  .tips-inner{ max-width:1100px; margin:0 auto; }
+  .tips h2{ font-size:clamp(1.8rem,3.4vw,2.4rem); font-weight:500; margin-bottom:2.2rem; color:var(--gold); font-style:italic; }
+  .tips-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:2rem;
+  }
+  .tip-card h3{ font-size:1rem; font-weight:600; margin-bottom:0.6rem; color:var(--sand); }
+  .tip-card p{ font-size:0.88rem; color:rgba(243,235,218,0.7); }
+
+  footer{
+    text-align:center;
+    padding:2.5rem 6vw;
+    font-size:0.8rem;
+    color:#8a9a90;
+  }
+
+  @media (max-width:640px){
+    .day-card{ grid-template-columns:1fr; gap:0.6rem; }
+    .day-marker{ flex-direction:row; align-items:baseline; gap:0.6rem; }
+    .item{ grid-template-columns:1fr; gap:0.15rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="eyebrow">Family Trip · 4 Travelers</div>
+  <h1>Bali <em>in</em> December</h1>
+  <p class="hero-sub">Seven days across three coastlines and one river valley — beach clubs and water parks, a cliffside temple at sunset, and rice terraces at dawn. Paced for two kids, built around pools.</p>
+  <div class="hero-stats">
+    <div><div class="stat-num">7</div><div class="stat-label">Days</div></div>
+    <div><div class="stat-num">3</div><div class="stat-label">Regions</div></div>
+    <div><div class="stat-num">4</div><div class="stat-label">Travelers</div></div>
+    <div><div class="stat-num">27–28°C</div><div class="stat-label">Daily high, wet season</div></div>
+  </div>
+</section>
+
+<nav class="region-nav">
+  <a href="#seminyak">Seminyak · Days 1–2</a>
+  <a href="#uluwatu">Uluwatu · Days 3–4</a>
+  <a href="#ubud">Ubud · Days 5–7</a>
+  <a href="#tips">Trip Notes</a>
+</nav>
+
+<div class="route">
+  <div class="route-head">
+    <h2>The route</h2>
+    <p>South to north: coast, cliff, then jungle. Each move is a short transfer, so no single day is lost to travel.</p>
+  </div>
+  <svg class="route-svg" viewBox="0 0 1000 220" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 60 160 C 220 40, 380 220, 520 90 C 650 -10, 780 190, 930 60" fill="none" stroke="#3E8C93" stroke-width="2" stroke-dasharray="1 10" stroke-linecap="round"/>
+    <!-- Seminyak -->
+    <circle cx="60" cy="160" r="9" fill="#E8654F"/>
+    <text x="60" y="190" text-anchor="middle" class="route-region-label">Seminyak</text>
+    <text x="60" y="206" text-anchor="middle" class="route-region-sub">DAYS 1–2 · BEACH &amp; POOL</text>
+    <!-- Uluwatu -->
+    <circle cx="520" cy="90" r="9" fill="#E3A94C"/>
+    <text x="520" y="60" text-anchor="middle" class="route-region-label">Uluwatu</text>
+    <text x="520" y="42" text-anchor="middle" class="route-region-sub">DAYS 3–4 · CLIFFS &amp; SURF</text>
+    <!-- Ubud -->
+    <circle cx="930" cy="60" r="9" fill="#3E8C93"/>
+    <text x="930" y="30" text-anchor="middle" class="route-region-label">Ubud</text>
+    <text x="930" y="12" text-anchor="middle" class="route-region-sub">DAYS 5–7 · RIVERS &amp; TERRACES</text>
+  </svg>
+</div>
+
+<div class="day-section">
+
+  <div class="region-heading" id="seminyak">
+    <h2>Seminyak</h2>
+    <span>Arrival base · easy pool days</span>
+  </div>
+
+  <div class="day-card">
+    <div class="day-marker"><div class="num">01</div><div class="lbl">Mon Dec 1</div></div>
+    <div>
+      <div class="day-title">Touch down, do nothing</div>
+      <div class="day-items">
+        <div class="item"><div class="time">Midday</div><div class="desc">Land at Denpasar (DPS), private transfer to Seminyak (~40 min). <span class="kid-tag">low-key</span></div></div>
+        <div class="item"><div class="time">Afternoon</div><div class="desc">Check in, swim, nap off the flight. <b>Villa with a private pool</b> is worth the upgrade with kids.</div></div>
+        <div class="item"><div class="time">Sunset</div><div class="desc">Walk to Seminyak Beach for sunset, dinner at a casual beachfront warung.</div></div>
+      </div>
+      <div class="day-note">Keep day one intentionally empty — everyone's jet-lagged and it buys goodwill for the busier days ahead.</div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-marker"><div class="num">02</div><div class="lbl">Tue Dec 2</div></div>
+    <div>
+      <div class="day-title">Water park + beach club</div>
+      <div class="day-items">
+        <div class="item"><div class="time">Morning</div><div class="desc"><b>Waterbom Bali</b> — slides for the older kid, a proper toddler lagoon for the younger one. <span class="kid-tag">kid favorite</span></div></div>
+        <div class="item"><div class="time">Afternoon</div><div class="desc">Rest at the villa through the midday heat.</div></div>
+        <div class="item"><div class="time">Evening</div><div class="desc">Family-friendly beach club (Karma Beach or Potato Head's day pools) for an early dinner and a last swim.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="region-heading" id="uluwatu">
+    <h2>Uluwatu</h2>
+    <span>Clifftop · surf and temple</span>
+  </div>
+
+  <div class="day-card">
+    <div class="day-marker"><div class="num">03</div><div class="lbl">Wed Dec 3</div></div>
+    <div>
+      <div class="day-title">Move to the cliffs</div>
+      <div class="day-items">
+        <div class="item"><div class="time">Morning</div><div class="desc">Transfer to Uluwatu (~1 hr), check into a clifftop resort with a family pool.</div></div>
+        <div class="item"><div class="time">Afternoon</div><div class="desc"><b>Padang Padang Beach</b> — sheltered cove, good for wading. Bring water shoes for the rocks.</div></div>
+        <div class="item"><div class="time">Sunset</div><div class="desc">Uluwatu Temple + Kecak fire dance. Dramatic and loud — great for kids 6+, may overwhelm toddlers.</div></div>
+      </div>
+      <div class="day-note">Watch bags around the temple monkeys — they're fast and go straight for sunglasses and snacks.</div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-marker"><div class="num">04</div><div class="lbl">Thu Dec 4</div></div>
+    <div>
+      <div class="day-title">Slow beach day</div>
+      <div class="day-items">
+        <div class="item"><div class="time">Morning</div><div class="desc">Beginner surf lesson at Padang Padang or Balangan for the older kids. <span class="kid-tag">active</span></div></div>
+        <div class="item"><div class="time">Afternoon</div><div class="desc">Resort pool, nothing scheduled.</div></div>
+        <div class="item"><div class="time">Evening</div><div class="desc">Sunset drinks/dinner at a clifftop warung along the Uluwatu ridge.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="region-heading" id="ubud">
+    <h2>Ubud</h2>
+    <span>Jungle interior · rivers and rice</span>
+  </div>
+
+  <div class="day-card">
+    <div class="day-marker"><div class="num">05</div><div class="lbl">Fri Dec 5</div></div>
+    <div>
+      <div class="day-title">North to the terraces</div>
+      <div class="day-items">
+        <div class="item"><div class="time">Morning</div><div class="desc">Transfer to Ubud (~1.5 hr), stopping at <b>Tegallalang Rice Terraces</b> along the way.</div></div>
+        <div class="item"><div class="time">Afternoon</div><div class="desc">Check in, then the <b>Sacred Monkey Forest Sanctuary</b> — short, walkable, and reliably a hit with kids. <span class="kid-tag">kid favorite</span></div></div>
+        <div class="item"><div class="time">Evening</div><div class="desc">Dinner in central Ubud, easy walk back.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-marker"><div class="num">06</div><div class="lbl">Sat Dec 6</div></div>
+    <div>
+      <div class="day-title">Swings, waterfalls, and a cooking class</div>
+      <div class="day-items">
+        <div class="item"><div class="time">Morning</div><div class="desc"><b>Bali Swing</b> and <b>Tegenungan Waterfall</b> — book the swing early to beat both crowds and the midday sun. <span class="kid-tag">active</span></div></div>
+        <div class="item"><div class="time">Afternoon</div><div class="desc">Rest, then a family cooking class — most Ubud schools run a kid-friendly satay-and-spring-roll session.</div></div>
+        <div class="item"><div class="time">Evening</div><div class="desc">Ubud Art Market for last souvenirs.</div></div>
+      </div>
+      <div class="day-note">December is wet season — mornings are the more reliably dry window, so front-load outdoor plans.</div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-marker"><div class="num">07</div><div class="lbl">Sun Dec 7</div></div>
+    <div>
+      <div class="day-title">One last walk, then home</div>
+      <div class="day-items">
+        <div class="item"><div class="time">Early AM</div><div class="desc"><b>Campuhan Ridge Walk</b> — flat, shaded, and cool before 8am. Good final morning for tired legs.</div></div>
+        <div class="item"><div class="time">Midday</div><div class="desc">Pack, late checkout if the resort allows it.</div></div>
+        <div class="item"><div class="time">Afternoon</div><div class="desc">Transfer to DPS (~1.5 hr from Ubud — allow extra time for traffic) for departure.</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<section class="tips" id="tips">
+  <div class="tips-inner">
+    <h2>Before you go</h2>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <h3>Weather</h3>
+        <p>December is wet season — expect warm, humid days with short, heavy afternoon downpours rather than all-day rain. Mornings are usually clear.</p>
+      </div>
+      <div class="tip-card">
+        <h3>Getting around</h3>
+        <p>A private driver for the whole week is the easiest option with kids and beach gear — typically booked per day rather than per trip.</p>
+      </div>
+      <div class="tip-card">
+        <h3>Pack</h3>
+        <p>Reef-safe sunscreen, a light rain jacket per person, water shoes for rocky beaches, and mosquito repellent for Ubud evenings.</p>
+      </div>
+      <div class="tip-card">
+        <h3>Pace</h3>
+        <p>Two "nothing scheduled" pool blocks are already built into this plan — resist the urge to fill them. Half-day rest keeps a 7-day trip sustainable for young kids.</p>
+      </div>
+      <div class="tip-card">
+        <h3>Money</h3>
+        <p>Carry small-denomination rupiah for temple donations, market stalls, and warungs — many don't take cards.</p>
+      </div>
+      <div class="tip-card">
+        <h3>Health</h3>
+        <p>Stick to bottled or filtered water, including for brushing teeth. Most resorts provide it in-room.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Bali, December — 7 days, 3 regions. Built as a starting point; swap any day freely.</footer>
+
+</body>
+</html>
