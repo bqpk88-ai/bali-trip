@@ -161,6 +161,18 @@
 
   .day-note{ margin-top:1.3rem; font-size:0.86rem; color:#6b7d73; font-style:italic; border-left:2px solid var(--gold); padding-left:0.8rem; }
 
+  /* STALLS FROM INSTAGRAM */
+  .stalls{ padding:3.5rem 6vw 0.5rem; max-width:1100px; margin:0 auto; }
+  .stalls h2{ font-size:clamp(1.7rem,3vw,2.3rem); font-weight:500; margin-bottom:0.6rem; }
+  .stalls > p{ color:#4b5b53; max-width:62ch; margin-bottom:1.4rem; }
+  .stall-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
+  .stall-card{ background:var(--card); border:1px solid var(--sand-dim); border-left:5px solid var(--gold); border-radius:14px; padding:1.2rem 1.3rem; }
+  .stall-card .kind{ font-size:0.7rem; text-transform:uppercase; letter-spacing:0.14em; font-weight:700; color:var(--teal); }
+  .stall-card h3{ font-size:1.2rem; font-weight:500; margin:0.35rem 0 0.2rem; }
+  .stall-card p{ font-size:0.9rem; color:#3d4e46; }
+  .stall-card .planned{ margin-top:0.5rem; font-size:0.82rem; color:#6b4b13; }
+  .stall-card .planned a{ font-weight:700; }
+
   /* FOOD */
   .food{ padding:4rem 6vw 1rem; max-width:1100px; margin:0 auto; }
   .food h2{ font-size:clamp(1.7rem,3vw,2.3rem); font-weight:500; margin-bottom:0.6rem; }
@@ -208,6 +220,8 @@
 
 <nav class="region-nav">
   <a href="#booked">Booked</a>
+  <a href="#stalls">Instagram stalls</a>
+  <a href="#reel">Canggu reel picks</a>
   <a href="#canggu">Canggu · 19–23 Dec</a>
   <a href="#seminyak">Seminyak · 23–26 Dec</a>
   <a href="#food">Food</a>
@@ -262,6 +276,39 @@
     <text x="880" y="199" text-anchor="middle" class="rs">23–26 DEC · VILLA POOL &amp; SHOPPING</text>
   </svg>
 </div>
+
+<section class="stalls" id="stalls">
+  <h2>Saved from your Instagram</h2>
+  <p>Two food stalls you wanted to fit in. I couldn't open their Instagram pages from here, so their exact location and opening hours are not confirmed. Open each page to check, then move the stop to a day when you're nearby. For now both sit on the slow Canggu day (Day 4).</p>
+  <div class="stall-grid">
+    <div class="stall-card">
+      <div class="kind">Stall · @the_beachlove</div>
+      <h3>Beach Love</h3>
+      <p>Check the Instagram page for what they serve, where they are and when they open.</p>
+      <div class="btns">
+        <a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/the_beachlove/">Open Instagram</a>
+        <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Beach%20Love%20Bali">Search in Google Maps</a>
+      </div>
+      <p class="planned">Planned for <a href="#day4">Day 4 · Tue 22 Dec</a></p>
+    </div>
+    <div class="stall-card">
+      <div class="kind">Stall · @theburgerhead</div>
+      <h3>The Burger Head</h3>
+      <p>A burger stall. Check the Instagram page for the location and opening hours, and for a plain option for the younger one.</p>
+      <div class="btns">
+        <a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/theburgerhead/">Open Instagram</a>
+        <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=The%20Burger%20Head%20Bali">Search in Google Maps</a>
+      </div>
+      <p class="planned">Planned for <a href="#day4">Day 4 · Tue 22 Dec</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="stalls" id="reel">
+  <h2>10 Canggu places from your reel</h2>
+  <p>Your reel is a "10 Places To Go in Canggu" list (it carries an @baliwonderfood watermark). Addresses and opening hours below are what the video shows, so check them on Google Maps before you go. Each place is placed on a day in the plan.</p>
+  <div class="stall-grid" id="reel-grid"></div>
+</section>
 
 <div class="day-section">
   <div class="day-tools">
@@ -439,9 +486,13 @@
         { time: 'Afternoon', name: 'Inn Resort Bali, Canggu', q: INN, photos: INN,
           addr: 'See your booking confirmation for the exact address',
           desc: 'Check in and head straight to the pool. Keep it slow: everyone will be tired from the flight.' },
-        { time: 'Dinner', name: 'An easy dinner near the hotel',
-          links: [['Find noodle soup nearby', MAPS('mie kuah noodle soup near ' + INN)], ['Find rice dishes nearby', MAPS('nasi goreng restaurant near ' + INN)]],
-          desc: 'A noodle soup or rice dish is a safe bet for the younger one. Ask for "tidak pedas" (not spicy).' }
+        { time: 'Dinner', name: 'Khao Canggu (from your reel)', q: 'Khao Canggu Jl. Pantai Batu Mejan', photos: 'Khao Canggu',
+          addr: 'Jl. Pantai Batu Mejan, Canggu',
+          desc: 'An easy first night. The reel shows it open 10 am to 10 pm. Look for a noodle soup, rice or tofu dish for the younger one, and ask for "tidak pedas" (not spicy).',
+          tip: 'I have not seen the menu. Check it on Google Maps before you go.' },
+        { time: 'Dessert', name: 'Cafe Kitsune (from your reel)', q: 'Cafe Kitsune Canggu Jl. Munduk Catu', photos: 'Cafe Kitsune Canggu',
+          addr: 'Jl. Munduk Catu, Canggu (the house number is hard to read in the reel)',
+          desc: 'Dessert and drinks. The reel shows it open 7 am to 11:30 pm. Only if everyone still has energy.' }
       ],
       note: 'If you land late, skip the afternoon swim and go straight to dinner.'
     },
@@ -455,11 +506,18 @@
           addr: 'Pererenan, Mengwi, Badung (a few minutes by car from Canggu)',
           desc: 'A flat paddy-field walk of about 20–30 minutes. Go early, before the heat builds.',
           tip: 'Wear closed shoes and bring water. Paths can be muddy after rain.' },
-        { time: 'Brunch', name: 'Cafe stop (pick one)',
-          links: [['Crate Cafe', MAPS('Crate Cafe Canggu')], ['Shady Shack', MAPS('Shady Shack Canggu')], ['Milk & Madu', MAPS('Milk & Madu Canggu')]],
-          desc: 'Three popular Canggu cafes. Milk &amp; Madu is known to be family-friendly. Check opening hours before you go.' },
+        { time: 'Brunch', name: 'Sensorium (from your reel)',
+          links: [['Open in Google Maps', MAPS('Sensorium Canggu Jl. Pantai Batu Mejan')], ['Alt: Crate Cafe', MAPS('Crate Cafe Canggu')], ['Alt: Shady Shack', MAPS('Shady Shack Canggu')], ['Alt: Milk & Madu', MAPS('Milk & Madu Canggu')]],
+          photos: 'Sensorium Canggu',
+          addr: 'Jl. Pantai Batu Mejan, Canggu',
+          desc: 'The reel shows a dining room looking onto green paddy fields, which suits your family. It shows 9 am to 4:30 pm. The alternatives are other popular Canggu cafes.',
+          tip: 'The closing time is small print in the reel. Check hours on Google Maps.' },
         { time: 'Afternoon', name: 'Pool time at the hotel', q: INN,
           desc: 'Rest through the hottest part of the day.' },
+        { time: '3:30 pm', name: 'Dune Seseh (from your reel)', q: 'Dune Seseh Cemagi Bali', photos: 'Dune Seseh Cemagi',
+          addr: 'Jl. Munduk Belan, Gg Ni Wayan Sendri 6, Cemagi',
+          desc: 'A sandy-coloured arched building with a pool, on the way to Tanah Lot. The reel shows it open 7:30 am to 10 pm.',
+          tip: 'I could not tell if it takes day visitors. Check its page before going, and skip it if not.' },
         { time: '4:30 pm', name: 'Tanah Lot Temple', q: 'Tanah Lot Temple Bali', photos: 'Tanah Lot Temple Bali sunset',
           addr: 'Beraban, Kediri, Tabanan (about 30–45 minutes from Canggu)',
           desc: 'A sea temple on a rock, best at sunset. The walkway is short and flat. You view the main temple from the shore.',
@@ -489,23 +547,41 @@
           addr: 'Jl. Raya Tegallalang, Tegallalang, Gianyar',
           desc: 'Famous stepped paddy fields. Walk the upper paths only, about 30 minutes. The stairs down are steep and tiring to climb back.',
           tip: 'A small entrance donation may apply. Swings and photo spots usually charge extra.' },
-        { time: '5:00 pm', name: 'Drive back to Canggu', q: INN,
-          desc: 'Dinner near the hotel and an early night.' }
+        { time: '5:00 pm', name: 'Back to Canggu, dinner at Amavi Canggu (from your reel)', q: 'Amavi Canggu Jl. Pantai Berawa', photos: 'Amavi Canggu',
+          addr: 'Jl. Pantai Berawa No. 5, Tibubeneng',
+          desc: 'A relaxed dinner after a long day. The reel shows noodle and satay-style plates, and it is open 10 am to midnight.',
+          tip: 'Book ahead in the holiday week.' }
       ],
       note: 'This is the longest day. If anyone is flagging, drop Tegallalang and head home after the market.'
     },
     {
       id: 'day4', region: 'canggu', num: 4, date: 'Tue 22 Dec', scene: 'pool',
-      title: 'Slow pool day, yoga and shopping',
-      teaser: 'Pool in the cool morning, optional yoga for the adults, Canggu boutiques.',
-      chips: ['swim', 'yoga', 'shopping'],
+      title: 'Slow pool day, Instagram stalls and yoga',
+      teaser: 'Bakery breakfast, pool, optional yoga, the two Instagram food stalls and a Pererenan dessert.',
+      chips: ['swim', 'yoga', 'Instagram stalls', 'desserts', 'shopping'],
       stops: [
+        { time: '7:30 am', name: 'Breakfast at Gigi Susu (from your reel)', q: 'Gigi Susu Canggu Jl. Pantai Batu Bolong No. 80', photos: 'Gigi Susu Canggu',
+          addr: 'Jl. Pantai Batu Bolong No. 80, Canggu',
+          desc: 'A bakery-style stop with bread and pastries. The sign in the reel shows 6 am to 10:30 pm daily.' },
         { time: 'Morning', name: 'Pool time while it is cool', q: INN,
           desc: 'Keep an adult within arm\'s reach of both kids at all times.' },
         { time: 'Mid-morning', name: 'Drop-in yoga (optional)',
           links: [['The Practice', MAPS('The Practice Canggu yoga')], ['Serenity Eco Guesthouse', MAPS('Serenity Eco Guesthouse Canggu yoga')]],
           desc: 'Two well-known Canggu studios. Check class times and book ahead in the holiday week.' },
-        { time: 'Afternoon', name: 'Canggu boutiques and dessert', q: 'boutique shops Canggu Bali', photos: 'Canggu boutique shopping',
+        { time: 'Lunch', name: 'The Burger Head (@theburgerhead)',
+          links: [['Open Instagram', 'https://www.instagram.com/theburgerhead/'], ['Search in Google Maps', MAPS('The Burger Head Bali')]],
+          desc: 'The burger stall from your Instagram list. Lunch here keeps the day easy.',
+          tip: 'I could not confirm the location or hours. Check the Instagram page first. If it is outside Canggu, move it to a day when you are nearby.' },
+        { time: 'Afternoon', name: 'Beach Love (@the_beachlove)',
+          links: [['Open Instagram', 'https://www.instagram.com/the_beachlove/'], ['Search in Google Maps', MAPS('Beach Love Bali')]],
+          desc: 'The second stall from your Instagram list.',
+          tip: 'I could not confirm what they serve, where they are or when they open. Check the Instagram page first, and move it if it is in another area.' },
+        { time: 'Dessert', name: 'Pererenan dessert stop (from your reel)',
+          links: [['Muuse Cheesecake', MAPS('Muuse Cheesecake Pererenan Bali')], ['Cinnamor', MAPS('Cinnamor Pererenan Bali')]],
+          addr: 'Both are in Pererenan, close to each other. Cinnamor: Jl. Pantai Pererenan (number unclear in the reel)',
+          desc: 'Muuse Cheesecake (shown open 7 am to 10 pm) and Cinnamor (8 am to 11 pm) are a short drive apart. Pick one or visit both for your dessert hopping.',
+          tip: 'Pererenan is a few minutes from Canggu, so pair this with the Beach Love stop if it is nearby.' },
+        { time: 'If energy allows', name: 'Canggu boutiques and dessert', q: 'boutique shops Canggu Bali', photos: 'Canggu boutique shopping',
           desc: 'Browse concept stores and clothing boutiques, then a dessert stop. Shops are spread out, so go by car or taxi.' },
         { time: 'Evening', name: 'Dinner and pack for tomorrow', q: 'restaurants near ' + INN,
           desc: 'Early dinner, then pack. Check-out is tomorrow morning.' }
@@ -519,6 +595,10 @@
       chips: ['hotel move', 'swim', 'shopping'],
       route: { label: 'Open the transfer route in Google Maps', url: DIR(INN, VILLA) },
       stops: [
+        { time: '7:30 am', name: 'Breakfast before checkout (from your reel)',
+          links: [['Cafe Luneir', MAPS('Cafe Luneir Canggu Jl. Raya Canggu No. 101')], ['Heap Bali', MAPS('Heap Bali Canggu Jl. Kayu Tulang No. 88')]],
+          addr: 'Cafe Luneir: Jl. Raya Canggu No. 101. Heap Bali: Jl. Kayu Tulang No. 88',
+          desc: 'Pick one. Cafe Luneir opens Wednesday to Sunday at 6:30 am and is closed on Tuesdays, which is why it is here and not on Day 4. Heap Bali is shown open 7 am to 6 pm.' },
         { time: 'Morning', name: 'Check out and transfer to Seminyak', q: VILLA,
           desc: 'About 30–45 minutes by car. Drop your bags at the villa if the room is not ready yet.' },
         { time: 'Afternoon', name: "La Boutique Lux's Villas", q: VILLA, photos: "La Boutique Lux's Villas Seminyak",
@@ -633,6 +713,32 @@
     seminyak: document.getElementById('seminyak-days')
   };
   DAYS.forEach(function (d) { mounts[d.region].insertAdjacentHTML('beforeend', dayHTML(d)); });
+
+  /* Places from the reel */
+  var REEL = [
+    { n: 1, name: 'Cafe Kitsune', addr: 'Jl. Munduk Catu, Canggu', hrs: '7 am – 11:30 pm', q: 'Cafe Kitsune Canggu', day: 1 },
+    { n: 2, name: 'Gigi Susu', addr: 'Jl. Pantai Batu Bolong No. 80, Canggu', hrs: '6 am – 10:30 pm daily', q: 'Gigi Susu Canggu', day: 4 },
+    { n: 3, name: 'Dune Seseh', addr: 'Jl. Munduk Belan, Gg Ni Wayan Sendri 6, Cemagi', hrs: '7:30 am – 10 pm', q: 'Dune Seseh Cemagi Bali', day: 2 },
+    { n: 4, name: 'Muuse Cheesecake', addr: 'Pererenan, Badung', hrs: '7 am – 10 pm', q: 'Muuse Cheesecake Pererenan Bali', day: 4 },
+    { n: 5, name: 'Khao Canggu', addr: 'Jl. Pantai Batu Mejan, Canggu', hrs: '10 am – 10 pm', q: 'Khao Canggu', day: 1 },
+    { n: 6, name: 'Heap Bali', addr: 'Jl. Kayu Tulang No. 88, Canggu', hrs: '7 am – 6 pm', q: 'Heap Bali Canggu', day: 5 },
+    { n: 7, name: 'Sensorium', addr: 'Jl. Pantai Batu Mejan, Canggu', hrs: '9 am – 4:30 pm', q: 'Sensorium Canggu', day: 2 },
+    { n: 8, name: 'Cafe Luneir', addr: 'Jl. Raya Canggu No. 101, Canggu', hrs: 'Mon 9 am – 5:30 pm · Wed–Sun 6:30 am – 5 pm · closed Tuesday', q: 'Cafe Luneir Canggu', day: 5 },
+    { n: 9, name: 'Amavi Canggu', addr: 'Jl. Pantai Berawa No. 5, Tibubeneng', hrs: '10 am – 12 am', q: 'Amavi Canggu', day: 3 },
+    { n: 10, name: 'Cinnamor', addr: 'Jl. Pantai Pererenan, Pererenan (number unclear)', hrs: '8 am – 11 pm', q: 'Cinnamor Pererenan Bali', day: 4 }
+  ];
+  var DAYLABEL = { 1: 'Day 1 · Sat 19 Dec', 2: 'Day 2 · Sun 20 Dec', 3: 'Day 3 · Mon 21 Dec', 4: 'Day 4 · Tue 22 Dec', 5: 'Day 5 · Wed 23 Dec' };
+  document.getElementById('reel-grid').innerHTML = REEL.map(function (r) {
+    return '<div class="stall-card">' +
+      '<div class="kind">No. ' + r.n + ' in the reel</div>' +
+      '<h3>' + r.name + '</h3>' +
+      '<p>' + r.addr + '</p>' +
+      '<p>Hours in the reel: ' + r.hrs + '</p>' +
+      '<div class="btns"><a class="btn" target="_blank" rel="noopener" href="' + MAPS(r.q) + '">Open in Google Maps</a>' +
+      '<a class="btn ghost" target="_blank" rel="noopener" href="' + PHOTOS(r.q) + '">See photos</a></div>' +
+      '<p class="planned">Planned for <a href="#day' + r.day + '">' + DAYLABEL[r.day] + '</a></p>' +
+    '</div>';
+  }).join('');
 
   /* Expand / collapse all */
   var all = function () { return Array.prototype.slice.call(document.querySelectorAll('details.day')); };
