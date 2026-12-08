@@ -15,6 +15,7 @@
     --teal:#3E8C93;
     --sand:#F3EBDA;
     --sand-dim:#E7DBC2;
+    --card:#FFF8E9;
     --ink:#132420;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
@@ -26,7 +27,9 @@
     line-height:1.5;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; }
+  h1,h2,h3,h4{ font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; }
+  a{ color:inherit; }
+  :focus-visible{ outline:3px solid var(--gold); outline-offset:3px; }
 
   /* HERO */
   .hero{
@@ -67,10 +70,11 @@
   .booked{ padding:3.5rem 6vw 0.5rem; max-width:1100px; margin:0 auto; }
   .booked h2{ font-size:clamp(1.7rem,3vw,2.3rem); font-weight:500; margin-bottom:1.5rem; }
   .booked-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem; }
-  .booked-card{ background:#fff8e9; border:1px solid var(--sand-dim); border-radius:14px; padding:1.2rem 1.3rem; }
+  .booked-card{ background:var(--card); border:1px solid var(--sand-dim); border-radius:14px; padding:1.2rem 1.3rem; }
   .booked-card .kind{ font-size:0.7rem; text-transform:uppercase; letter-spacing:0.14em; font-weight:700; color:var(--teal); }
   .booked-card h3{ font-size:1.15rem; font-weight:500; margin:0.35rem 0 0.2rem; }
   .booked-card p{ font-size:0.88rem; color:#4b5b53; }
+  .booked-card a.map{ display:inline-block; margin-top:0.6rem; font-size:0.8rem; font-weight:600; color:var(--teal); }
 
   /* ROUTE */
   .route{ padding:3.5rem 6vw 1rem; max-width:1100px; margin:0 auto; }
@@ -83,39 +87,86 @@
 
   /* DAYS */
   .day-section{ padding:1.5rem 6vw; max-width:1100px; margin:0 auto; }
+  .day-tools{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.8rem; padding-top:3rem; }
+  .day-tools p{ color:#4b5b53; font-size:0.95rem; max-width:52ch; }
+  .toggle-all{
+    font:inherit; font-size:0.85rem; font-weight:600; padding:0.55rem 1.1rem; border-radius:100px;
+    border:1px solid var(--jungle); background:transparent; color:var(--jungle); cursor:pointer;
+    transition:background .15s ease,color .15s ease;
+  }
+  .toggle-all:hover{ background:var(--jungle); color:var(--sand); }
+
   .region-heading{
     display:flex; align-items:baseline; flex-wrap:wrap; gap:0.4rem 1rem;
-    padding:3rem 0 1.5rem; border-top:1px solid var(--sand-dim); margin-top:1rem;
+    padding:2.6rem 0 1.2rem; scroll-margin-top:60px;
   }
-  .region-heading.first{ border-top:none; margin-top:0; }
   .region-heading h2{ font-size:clamp(1.8rem,3.4vw,2.6rem); font-weight:500; }
   .region-heading span{ font-size:0.85rem; color:#7a8b81; font-weight:500; }
 
-  .day-card{ display:grid; grid-template-columns:110px 1fr; gap:1.8rem; padding:1.8rem 0; border-top:1px dashed var(--sand-dim); }
-  .region-heading + .day-card{ border-top:none; }
-  .day-marker{ display:flex; flex-direction:column; gap:0.2rem; }
-  .day-marker .num{ font-family:'Fraunces',serif; font-size:2.4rem; font-weight:600; color:var(--coral); line-height:1; }
-  .day-marker .lbl{ font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:#8a9a90; font-weight:600; }
-  .day-title{ font-size:1.3rem; font-weight:500; margin-bottom:0.7rem; }
-  .day-items{ display:flex; flex-direction:column; gap:0.65rem; }
-  .item{ display:grid; grid-template-columns:74px 1fr; gap:0.9rem; font-size:0.94rem; }
-  .item .time{ color:var(--teal); font-weight:600; font-size:0.78rem; padding-top:0.15rem; }
-  .item .desc b{ font-weight:600; }
-  .tag{
-    display:inline-block; font-size:0.68rem; font-weight:700; color:var(--jungle);
-    background:rgba(227,169,76,0.35); padding:0.1rem 0.5rem; border-radius:100px;
-    margin-left:0.4rem; vertical-align:middle; letter-spacing:0.02em;
+  .day{
+    border:1px solid var(--sand-dim); border-radius:16px; background:var(--card);
+    margin-bottom:0.9rem; overflow:hidden; scroll-margin-top:70px;
+    transition:box-shadow .2s ease;
   }
-  .tag.driver{ background:rgba(232,101,79,0.22); color:#8c2d1c; }
-  .day-note{ margin-top:0.9rem; font-size:0.85rem; color:#6b7d73; font-style:italic; border-left:2px solid var(--gold); padding-left:0.8rem; }
-  .day-card.trip{ background:linear-gradient(90deg, rgba(232,101,79,0.07), transparent 70%); border-radius:14px; padding-left:1rem; padding-right:1rem; margin:0 -1rem; }
+  .day[open]{ box-shadow:0 10px 30px -18px rgba(18,51,42,0.45); border-color:#d8c9a8; }
+  .day.driver-day{ border-left:5px solid var(--coral); }
+  .day summary{
+    list-style:none; cursor:pointer;
+    display:grid; grid-template-columns:86px 1fr 28px; gap:1rem; align-items:center;
+    padding:1.1rem 1.3rem;
+  }
+  .day summary::-webkit-details-marker{ display:none; }
+  .day summary:hover .day-title{ color:var(--coral); }
+  .day-marker .num{ font-family:'Fraunces',serif; font-size:2.3rem; font-weight:600; color:var(--coral); line-height:1; display:block; }
+  .day-marker .lbl{ font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:#8a9a90; font-weight:600; }
+  .day-title{ font-family:'Fraunces',serif; font-size:1.3rem; font-weight:500; line-height:1.2; transition:color .15s ease; }
+  .day-teaser{ font-size:0.9rem; color:#566860; margin-top:0.25rem; }
+  .chips{ margin-top:0.5rem; display:flex; flex-wrap:wrap; gap:0.35rem; }
+  .chip{
+    font-size:0.68rem; font-weight:700; color:var(--jungle);
+    background:rgba(227,169,76,0.35); padding:0.12rem 0.55rem; border-radius:100px; letter-spacing:0.02em;
+  }
+  .chip.driver{ background:rgba(232,101,79,0.22); color:#8c2d1c; }
+  .chev{ width:12px; height:12px; border-right:2.5px solid var(--jungle); border-bottom:2.5px solid var(--jungle); transform:rotate(45deg); transition:transform .2s ease; justify-self:center; margin-top:-4px; }
+  .day[open] .chev{ transform:rotate(-135deg); margin-top:4px; }
+
+  .day-body{ padding:0.3rem 1.3rem 1.6rem; }
+  .scene{ border-radius:12px; overflow:hidden; margin-bottom:1.2rem; line-height:0; }
+  .scene svg{ width:100%; height:auto; display:block; }
+  .scene-cap{ line-height:1.3; font-size:0.7rem; color:#8a9a90; padding:0.4rem 0.2rem 0; text-align:right; background:var(--card); }
+  .route-btn-row{ margin-bottom:1.1rem; }
+
+  .stops{ list-style:none; display:flex; flex-direction:column; gap:1.1rem; }
+  .stop{ display:grid; grid-template-columns:84px 1fr; gap:1rem; padding-top:1.1rem; border-top:1px dashed var(--sand-dim); }
+  .stop:first-child{ border-top:none; padding-top:0; }
+  .stop .time{ color:var(--teal); font-weight:700; font-size:0.78rem; padding-top:0.2rem; }
+  .stop h4{ font-size:1.05rem; font-weight:500; margin-bottom:0.2rem; }
+  .stop p{ font-size:0.92rem; color:#2f423a; }
+  .stop p + p{ margin-top:0.3rem; }
+  .stop .addr{ font-size:0.82rem; color:#6b7d73; }
+  .stop .addr::before{ content:"Address: "; font-weight:700; }
+  .stop .tip{ font-size:0.84rem; color:#6b4b13; background:rgba(227,169,76,0.18); padding:0.4rem 0.7rem; border-radius:8px; }
+  .stop .tip::before{ content:"Tip: "; font-weight:700; }
+  .btns{ display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.65rem; }
+  .btn{
+    display:inline-block; text-decoration:none; font-size:0.78rem; font-weight:700;
+    background:var(--jungle); color:var(--sand); padding:0.42rem 0.9rem; border-radius:100px;
+    transition:background .15s ease;
+  }
+  .btn:hover{ background:var(--coral); }
+  .btn.ghost{ background:transparent; color:var(--jungle); border:1px solid var(--jungle); }
+  .btn.ghost:hover{ background:var(--jungle); color:var(--sand); }
+  .btn.route{ background:var(--coral); }
+  .btn.route:hover{ background:#c94d38; }
+
+  .day-note{ margin-top:1.3rem; font-size:0.86rem; color:#6b7d73; font-style:italic; border-left:2px solid var(--gold); padding-left:0.8rem; }
 
   /* FOOD */
   .food{ padding:4rem 6vw 1rem; max-width:1100px; margin:0 auto; }
   .food h2{ font-size:clamp(1.7rem,3vw,2.3rem); font-weight:500; margin-bottom:0.6rem; }
   .food > p{ color:#4b5b53; max-width:60ch; margin-bottom:1.6rem; }
   .food-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; }
-  .food-card{ border:1px solid var(--sand-dim); border-radius:14px; padding:1.2rem 1.3rem; background:#fff8e9; }
+  .food-card{ border:1px solid var(--sand-dim); border-radius:14px; padding:1.2rem 1.3rem; background:var(--card); }
   .food-card h3{ font-size:1.05rem; font-weight:500; margin-bottom:0.5rem; }
   .food-card ul{ list-style:none; font-size:0.9rem; color:#3d4e46; display:flex; flex-direction:column; gap:0.35rem; }
 
@@ -130,12 +181,15 @@
   footer{ text-align:center; padding:2.5rem 6vw; font-size:0.8rem; color:#8a9a90; }
 
   @media (max-width:640px){
-    .day-card{ grid-template-columns:1fr; gap:0.6rem; }
-    .day-marker{ flex-direction:row; align-items:baseline; gap:0.6rem; }
-    .item{ grid-template-columns:1fr; gap:0.15rem; }
-    .day-card.trip{ margin:0; }
+    .day summary{ grid-template-columns:1fr 24px; gap:0.6rem; }
+    .day-marker{ grid-column:1 / -1; display:flex; align-items:baseline; gap:0.6rem; }
+    .day-marker .num{ font-size:1.9rem; }
+    .stop{ grid-template-columns:1fr; gap:0.2rem; }
   }
-  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+  @media (prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    .chev,.day,.btn{ transition:none; }
+  }
 </style>
 </head>
 <body>
@@ -143,7 +197,7 @@
 <section class="hero">
   <div class="eyebrow">Family Trip · 4 Travelers · 19–26 December</div>
   <h1>Bali <em>for</em> Christmas</h1>
-  <p class="hero-sub">Eight days, two bases: surf-cafe Canggu, then private-pool Seminyak. Paddy fields, a zoo with feeding encounters, cafe and dessert stops every day, and plenty of pool time for two kids still learning to swim.</p>
+  <p class="hero-sub">Eight days, two bases: surf-cafe Canggu, then private-pool Seminyak. Paddy fields, a zoo with feeding encounters, cafe and dessert stops, and plenty of pool time for two kids still learning to swim.</p>
   <div class="hero-stats">
     <div><div class="stat-num">8</div><div class="stat-label">Days · 7 nights</div></div>
     <div><div class="stat-num">2</div><div class="stat-label">Hotels</div></div>
@@ -172,11 +226,13 @@
       <div class="kind">Hotel · 4 nights</div>
       <h3>Inn Resort Bali, Canggu</h3>
       <p>19 – 23 December</p>
+      <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Inn%20Resort%20Bali%20Canggu">Open in Google Maps</a>
     </div>
     <div class="booked-card">
       <div class="kind">Hotel · 3 nights</div>
       <h3>La Boutique Lux's Villas, Seminyak</h3>
       <p>23 – 26 December</p>
+      <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=La%20Boutique%20Lux%27s%20Villas%20Seminyak%20Bali">Open in Google Maps</a>
     </div>
     <div class="booked-card">
       <div class="kind">Flight home</div>
@@ -208,123 +264,22 @@
 </div>
 
 <div class="day-section">
+  <div class="day-tools">
+    <p>Tap any day to see the stops, addresses and Google Maps links. Each stop has a button that opens the place in Google Maps and one that shows photos.</p>
+    <button class="toggle-all" id="toggleAll" type="button">Expand all days</button>
+  </div>
 
-  <div class="region-heading first" id="canggu">
+  <div class="region-heading" id="canggu">
     <h2>Canggu</h2>
     <span>Inn Resort · 19–23 Dec · cafes, paddy fields, a big driver day</span>
   </div>
-
-  <div class="day-card">
-    <div class="day-marker"><div class="num">1</div><div class="lbl">Sat 19 Dec</div></div>
-    <div>
-      <div class="day-title">Land, swim, settle in</div>
-      <div class="day-items">
-        <div class="item"><div class="time">On arrival</div><div class="desc">SQ938 into Denpasar (DPS). Pre-book an airport transfer to Canggu (roughly 1 hour, longer in traffic).</div></div>
-        <div class="item"><div class="time">Afternoon</div><div class="desc">Check in and swim in the hotel pool. <span class="tag">low-key</span></div></div>
-        <div class="item"><div class="time">Dinner</div><div class="desc">Something easy and close to the hotel: a noodle soup or rice dish the younger one will eat.</div></div>
-      </div>
-      <div class="day-note">Check your e-ticket for the SQ938 departure time. If you land late, drop the afternoon swim and head straight to dinner.</div>
-    </div>
-  </div>
-
-  <div class="day-card">
-    <div class="day-marker"><div class="num">2</div><div class="lbl">Sun 20 Dec</div></div>
-    <div>
-      <div class="day-title">Paddy fields and cafe hopping</div>
-      <div class="day-items">
-        <div class="item"><div class="time">Morning</div><div class="desc">Short paddy-field walk in Pererenan or Canggu (flat paths, about 20–30 minutes). Go early, before the heat. <span class="tag">walk</span></div></div>
-        <div class="item"><div class="time">Brunch</div><div class="desc">Cafe stop. Crate Cafe and Shady Shack are popular Canggu spots, and Milk &amp; Madu is known to be family-friendly. Check opening hours first.</div></div>
-        <div class="item"><div class="time">Afternoon</div><div class="desc">Pool time at the hotel.</div></div>
-        <div class="item"><div class="time">4:30 pm</div><div class="desc">Tanah Lot temple (about 30 min by car) for a sea-view sunset. The walkway is short and flat, and you view the temple from the shore. <span class="tag">scenery</span></div></div>
-      </div>
-      <div class="day-note">Tanah Lot gets very busy near sunset in the holidays. Arrive about 90 minutes before, or skip it and have dessert instead.</div>
-    </div>
-  </div>
-
-  <div class="day-card trip">
-    <div class="day-marker"><div class="num">3</div><div class="lbl">Mon 21 Dec</div></div>
-    <div>
-      <div class="day-title">Full-day driver: zoo, Ubud and rice terraces <span class="tag driver">book driver · ~9 hrs</span></div>
-      <div class="day-items">
-        <div class="item"><div class="time">8:00 am</div><div class="desc">Leave Canggu with a private driver (about 1.5 hours to Singapadu).</div></div>
-        <div class="item"><div class="time">9:30 am</div><div class="desc"><b>Bali Zoo</b>, Singapadu. Animal encounters and feeding sessions with smaller animals. Check the zoo's current schedule and ticket options. <span class="tag">animals</span></div></div>
-        <div class="item"><div class="time">12:30 pm</div><div class="desc">Lunch in Ubud, then the <b>Ubud Art Market</b> for shopping and a dessert or cafe stop.</div></div>
-        <div class="item"><div class="time">3:30 pm</div><div class="desc"><b>Tegallalang Rice Terraces</b>. Walk the upper paths only, about 30 minutes; the stairs down are steep and tiring. <span class="tag">paddy fields</span></div></div>
-        <div class="item"><div class="time">5:00 pm</div><div class="desc">Drive back to Canggu. Dinner near the hotel, early night.</div></div>
-      </div>
-      <div class="day-note">This is the longest day, so sit the kids in the back with snacks and water. If anyone is flagging, drop Tegallalang and head home after the market.</div>
-    </div>
-  </div>
-
-  <div class="day-card">
-    <div class="day-marker"><div class="num">4</div><div class="lbl">Tue 22 Dec</div></div>
-    <div>
-      <div class="day-title">Slow pool day, yoga and shopping</div>
-      <div class="day-items">
-        <div class="item"><div class="time">Morning</div><div class="desc">Pool time while it's cool. <span class="tag">swim</span></div></div>
-        <div class="item"><div class="time">Mid-morning</div><div class="desc">Drop-in yoga class for the adults if you'd like one. Canggu has several studios (The Practice and Serenity are well known); check class times and book ahead.</div></div>
-        <div class="item"><div class="time">Afternoon</div><div class="desc">Canggu boutiques and concept stores, then a dessert stop.</div></div>
-        <div class="item"><div class="time">Evening</div><div class="desc">Dinner near the hotel, pack for tomorrow's move.</div></div>
-      </div>
-    </div>
-  </div>
+  <div id="canggu-days"></div>
 
   <div class="region-heading" id="seminyak">
     <h2>Seminyak</h2>
     <span>La Boutique Lux's Villas · 23–26 Dec · private pool, shopping, desserts</span>
   </div>
-
-  <div class="day-card">
-    <div class="day-marker"><div class="num">5</div><div class="lbl">Wed 23 Dec</div></div>
-    <div>
-      <div class="day-title">Move to the villa</div>
-      <div class="day-items">
-        <div class="item"><div class="time">Morning</div><div class="desc">Check out of Inn Resort and transfer to Seminyak (about 30–45 minutes). Drop bags at the villa if the room isn't ready.</div></div>
-        <div class="item"><div class="time">Afternoon</div><div class="desc">Villa private pool. <span class="tag">swim</span></div></div>
-        <div class="item"><div class="time">4:00 pm</div><div class="desc">Shopping at Seminyak Square and the boutiques along Jl. Kayu Aya and Jl. Oberoi.</div></div>
-        <div class="item"><div class="time">Dinner</div><div class="desc">Easy dinner nearby.</div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="day-card">
-    <div class="day-marker"><div class="num">6</div><div class="lbl">Thu 24 Dec</div></div>
-    <div>
-      <div class="day-title">Dessert crawl and Christmas Eve</div>
-      <div class="day-items">
-        <div class="item"><div class="time">Morning</div><div class="desc">Villa breakfast, then pool time.</div></div>
-        <div class="item"><div class="time">Late morning</div><div class="desc">Cafe and dessert hopping in Seminyak: a coffee and pastry stop, then gelato or a shaved-ice dessert at a second place. Walking distance between stops, so no driver needed. <span class="tag">favourite</span></div></div>
-        <div class="item"><div class="time">Afternoon</div><div class="desc">Rest at the villa, or visit a spa for the adults while the kids swim under supervision.</div></div>
-        <div class="item"><div class="time">Evening</div><div class="desc">Christmas Eve dinner. Book ahead; many restaurants run set menus.</div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="day-card trip">
-    <div class="day-marker"><div class="num">7</div><div class="lbl">Fri 25 Dec</div></div>
-    <div>
-      <div class="day-title">Christmas Day: easy day or optional bird park</div>
-      <div class="day-items">
-        <div class="item"><div class="time">Option A</div><div class="desc"><b>Stay put.</b> Pool, late brunch, a massage, and a Christmas dinner. <span class="tag">relax</span></div></div>
-        <div class="item"><div class="time">Option B</div><div class="desc"><b>Half-day driver to Bali Bird Park</b> in Batubulan, about an hour away. Lots of walking in the shade, plus bird feeding. Back by 2 pm for the pool. <span class="tag driver">book driver · half day</span></div></div>
-      </div>
-      <div class="day-note">Traffic is heavy on 24–26 December. Decide the night before based on how the kids feel.</div>
-    </div>
-  </div>
-
-  <div class="day-card">
-    <div class="day-marker"><div class="num">8</div><div class="lbl">Sat 26 Dec</div></div>
-    <div>
-      <div class="day-title">Last swim, then home</div>
-      <div class="day-items">
-        <div class="item"><div class="time">Morning</div><div class="desc">Final swim and a slow breakfast. Ask the villa about late checkout.</div></div>
-        <div class="item"><div class="time">Midday</div><div class="desc">Last-minute shopping for souvenirs and snacks.</div></div>
-        <div class="item"><div class="time">Afternoon</div><div class="desc">Transfer to DPS for SQ945. Seminyak to the airport is about 30–45 minutes, but allow much longer on a holiday weekend.</div></div>
-      </div>
-      <div class="day-note">Work backwards from your SQ945 departure time: be at the airport about 3 hours ahead and leave the villa 4 hours ahead.</div>
-    </div>
-  </div>
-
+  <div id="seminyak-days"></div>
 </div>
 
 <section class="food" id="food">
@@ -390,7 +345,314 @@
   </div>
 </section>
 
-<footer>Bali, 19–26 December · Plans are a starting point; swap any day freely.</footer>
+<footer>Bali, 19–26 December · Plans are a starting point; swap any day freely. Check opening hours and ticket details before you go.</footer>
+
+<script>
+(function () {
+  var enc = encodeURIComponent;
+  function MAPS(q){ return 'https://www.google.com/maps/search/?api=1&query=' + enc(q); }
+  function PHOTOS(q){ return 'https://www.google.com/search?tbm=isch&q=' + enc(q); }
+  function DIR(origin, dest, waypoints){
+    return 'https://www.google.com/maps/dir/?api=1&origin=' + enc(origin) +
+      '&destination=' + enc(dest) +
+      (waypoints && waypoints.length ? '&waypoints=' + enc(waypoints.join('|')) : '') +
+      '&travelmode=driving';
+  }
+
+  /* ---------- Illustrations (original vector scenes, not photos) ---------- */
+  var SCENES = {
+    sunset: function (u) {
+      return '<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a sunset over the sea">' +
+        '<defs><linearGradient id="sk' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C873"/><stop offset="1" stop-color="#E8654F"/></linearGradient>' +
+        '<linearGradient id="sea' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E8C93"/><stop offset="1" stop-color="#12332A"/></linearGradient></defs>' +
+        '<rect width="800" height="220" fill="url(#sk' + u + ')"/>' +
+        '<circle cx="560" cy="120" r="46" fill="#FFF1C9"/>' +
+        '<rect y="130" width="800" height="90" fill="url(#sea' + u + ')"/>' +
+        '<g stroke="#F3EBDA" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"><path d="M520 150h80"/><path d="M500 166h120"/><path d="M530 182h60"/></g>' +
+        '<g fill="#0C2620"><path d="M90 220c6-70 10-110 6-140 8 22 10 60 8 140z"/><path d="M96 82c-30-8-52 4-64 22 22-14 44-14 64-8zM96 82c24-18 48-16 66-4-24-4-44 0-66 8zM96 82c-4-22 6-40 24-50-14 18-14 34-24 50zM96 82c-18-16-22-34-14-50 2 20 8 34 14 50z"/></g>' +
+        '</svg>';
+    },
+    terraces: function (u) {
+      return '<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of green rice terraces">' +
+        '<defs><linearGradient id="tsk' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE7E4"/><stop offset="1" stop-color="#F3EBDA"/></linearGradient></defs>' +
+        '<rect width="800" height="220" fill="url(#tsk' + u + ')"/>' +
+        '<path d="M0 120C140 70 260 60 400 90S660 60 800 100V220H0Z" fill="#7BAE6B"/>' +
+        '<path d="M0 145C150 105 270 100 410 125S660 100 800 130V220H0Z" fill="#5E9A58"/>' +
+        '<path d="M0 170C160 140 280 138 420 158S670 138 800 160V220H0Z" fill="#3F7E4A"/>' +
+        '<path d="M0 195C170 175 290 176 430 188S680 176 800 190V220H0Z" fill="#2B6A3F"/>' +
+        '<g fill="none" stroke="#F3EBDA" stroke-opacity=".35" stroke-width="2"><path d="M0 132C140 92 262 84 405 108S660 82 800 115"/><path d="M0 158C155 122 275 119 415 141S665 119 800 145"/><path d="M0 183C165 158 285 157 425 173S675 157 800 175"/></g>' +
+        '<g fill="#12332A"><path d="M650 130c2-26 3-40 1-52 3 8 4 22 3 52z"/><path d="M651 80c-12-4-22 2-27 9 9-6 18-6 27-3zM651 80c10-8 20-7 28-2-10-1-18 1-28 5zM651 80c-2-9 3-16 10-20-6 7-6 14-10 20z"/></g>' +
+        '</svg>';
+    },
+    pool: function (u) {
+      return '<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a villa pool">' +
+        '<defs><linearGradient id="pw' + u + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FD0D6"/><stop offset="1" stop-color="#3E8C93"/></linearGradient></defs>' +
+        '<rect width="800" height="220" fill="#F3EBDA"/>' +
+        '<rect y="0" width="800" height="70" fill="#CFE7E4"/>' +
+        '<rect x="120" y="90" width="560" height="110" rx="18" fill="url(#pw' + u + ')" stroke="#FFF8E9" stroke-width="8"/>' +
+        '<g fill="none" stroke="#F3EBDA" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"><path d="M180 125q20-10 40 0t40 0 40 0"/><path d="M400 150q20-10 40 0t40 0 40 0"/><path d="M260 170q20-10 40 0t40 0"/></g>' +
+        '<g><rect x="60" y="150" width="50" height="10" rx="4" fill="#E8654F"/><rect x="690" y="150" width="50" height="10" rx="4" fill="#E8654F"/></g>' +
+        '<g><rect x="716" y="40" width="4" height="110" fill="#12332A"/><path d="M670 56q46-40 92 0z" fill="#E3A94C"/></g>' +
+        '</svg>';
+    },
+    dessert: function (u) {
+      return '<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of ice cream cones">' +
+        '<rect width="800" height="220" fill="#F3EBDA"/>' +
+        '<rect y="170" width="800" height="50" fill="#E7DBC2"/>' +
+        '<g transform="translate(250 20)"><path d="M0 70L40 190 80 70Z" fill="#E3A94C"/><circle cx="40" cy="58" r="40" fill="#E8654F"/><circle cx="40" cy="22" r="30" fill="#F3EBDA" stroke="#E7DBC2" stroke-width="2"/><circle cx="52" cy="2" r="7" fill="#C23B27"/></g>' +
+        '<g transform="translate(470 40)"><path d="M0 70L40 170 80 70Z" fill="#E3A94C"/><circle cx="40" cy="58" r="40" fill="#7FD0D6"/><circle cx="40" cy="22" r="30" fill="#3E8C93"/></g>' +
+        '<g fill="none" stroke="#12332A" stroke-opacity=".25" stroke-width="2"><path d="M110 60c10-12 20-12 30 0"/><path d="M640 50c10-12 20-12 30 0"/></g>' +
+        '</svg>';
+    },
+    birds: function (u) {
+      return '<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of colourful birds on a branch">' +
+        '<defs><linearGradient id="bsk' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE7E4"/><stop offset="1" stop-color="#F3EBDA"/></linearGradient></defs>' +
+        '<rect width="800" height="220" fill="url(#bsk' + u + ')"/>' +
+        '<path d="M0 150C200 140 400 170 800 130" stroke="#12332A" stroke-width="10" fill="none" stroke-linecap="round"/>' +
+        '<g><ellipse cx="300" cy="120" rx="32" ry="24" fill="#E8654F"/><circle cx="330" cy="104" r="14" fill="#E8654F"/><path d="M342 102l24 6-24 6z" fill="#E3A94C"/><circle cx="334" cy="101" r="3" fill="#12332A"/><path d="M270 126l-34 18 36-4z" fill="#3E8C93"/></g>' +
+        '<g><ellipse cx="480" cy="116" rx="28" ry="21" fill="#3E8C93"/><circle cx="454" cy="102" r="12" fill="#3E8C93"/><path d="M444 100l-22 6 22 6z" fill="#E3A94C"/><circle cx="450" cy="99" r="3" fill="#12332A"/><path d="M506 122l32 16-34-2z" fill="#E3A94C"/></g>' +
+        '<g fill="#5E9A58"><path d="M600 50q40 10 60 50-44-8-60-50zM140 40q-38 12-52 52 42-10 52-52z"/></g>' +
+        '</svg>';
+    }
+  };
+
+  /* ---------- Day data ---------- */
+  var INN = 'Inn Resort Bali Canggu';
+  var VILLA = "La Boutique Lux's Villas Seminyak Bali";
+  var AIRPORT = 'Ngurah Rai International Airport Bali';
+  var ZOO = 'Bali Zoo Singapadu';
+  var UBUD_MKT = 'Ubud Art Market';
+  var TEGAL = 'Tegallalang Rice Terrace';
+  var BIRD = 'Bali Bird Park Singapadu';
+
+  var DAYS = [
+    {
+      id: 'day1', region: 'canggu', num: 1, date: 'Sat 19 Dec', scene: 'sunset',
+      title: 'Land, swim, settle in',
+      teaser: 'Airport transfer to Canggu, a pool afternoon and an easy dinner.',
+      chips: ['arrival', 'swim'],
+      stops: [
+        { time: 'On arrival', name: 'Ngurah Rai Airport (DPS)', q: AIRPORT, photos: AIRPORT,
+          addr: 'Jl. Raya Gusti Ngurah Rai, Tuban, Kuta, Badung',
+          desc: 'Your SQ938 flight lands here. Pre-book a private transfer to Canggu (about 1 hour, longer in holiday traffic).',
+          tip: 'Check your e-ticket for the flight time, and have the driver wait at arrivals with a name sign.' },
+        { time: 'Afternoon', name: 'Inn Resort Bali, Canggu', q: INN, photos: INN,
+          addr: 'See your booking confirmation for the exact address',
+          desc: 'Check in and head straight to the pool. Keep it slow: everyone will be tired from the flight.' },
+        { time: 'Dinner', name: 'An easy dinner near the hotel',
+          links: [['Find noodle soup nearby', MAPS('mie kuah noodle soup near ' + INN)], ['Find rice dishes nearby', MAPS('nasi goreng restaurant near ' + INN)]],
+          desc: 'A noodle soup or rice dish is a safe bet for the younger one. Ask for "tidak pedas" (not spicy).' }
+      ],
+      note: 'If you land late, skip the afternoon swim and go straight to dinner.'
+    },
+    {
+      id: 'day2', region: 'canggu', num: 2, date: 'Sun 20 Dec', scene: 'terraces',
+      title: 'Paddy fields and cafe hopping',
+      teaser: 'A short rice-field walk, brunch, pool time and sunset at Tanah Lot.',
+      chips: ['walk ≤ 30 min', 'paddy fields', 'cafes', 'scenery'],
+      stops: [
+        { time: 'Morning', name: 'Pererenan rice fields walk', q: 'Pererenan rice fields Bali', photos: 'Pererenan rice fields Bali',
+          addr: 'Pererenan, Mengwi, Badung (a few minutes by car from Canggu)',
+          desc: 'A flat paddy-field walk of about 20–30 minutes. Go early, before the heat builds.',
+          tip: 'Wear closed shoes and bring water. Paths can be muddy after rain.' },
+        { time: 'Brunch', name: 'Cafe stop (pick one)',
+          links: [['Crate Cafe', MAPS('Crate Cafe Canggu')], ['Shady Shack', MAPS('Shady Shack Canggu')], ['Milk & Madu', MAPS('Milk & Madu Canggu')]],
+          desc: 'Three popular Canggu cafes. Milk &amp; Madu is known to be family-friendly. Check opening hours before you go.' },
+        { time: 'Afternoon', name: 'Pool time at the hotel', q: INN,
+          desc: 'Rest through the hottest part of the day.' },
+        { time: '4:30 pm', name: 'Tanah Lot Temple', q: 'Tanah Lot Temple Bali', photos: 'Tanah Lot Temple Bali sunset',
+          addr: 'Beraban, Kediri, Tabanan (about 30–45 minutes from Canggu)',
+          desc: 'A sea temple on a rock, best at sunset. The walkway is short and flat. You view the main temple from the shore.',
+          tip: 'Sunset is very crowded in the holidays. Arrive about 90 minutes early, or skip it and have dessert instead.' }
+      ],
+      note: 'If rain is forecast, swap the paddy walk and Tanah Lot for a long cafe morning and extra pool time.'
+    },
+    {
+      id: 'day3', region: 'canggu', num: 3, date: 'Mon 21 Dec', scene: 'terraces', driver: true,
+      title: 'Full-day driver: zoo, Ubud and rice terraces',
+      teaser: 'Bali Zoo animal encounters, Ubud market shopping and the Tegallalang terraces.',
+      chips: ['driver ~9 hrs', 'animals', 'shopping', 'paddy fields'],
+      route: { label: 'Open the whole day as a route in Google Maps', url: DIR(INN, INN, [ZOO, UBUD_MKT, TEGAL]) },
+      stops: [
+        { time: '8:00 am', name: 'Leave Canggu with your driver', q: INN,
+          desc: 'About 1.5 hours to Singapadu. Agree the price, hours, and whether fuel and parking are included before the day.',
+          tip: 'Pack snacks, water, hats and a change of shirt for each child.' },
+        { time: '9:30 am', name: 'Bali Zoo', q: ZOO, photos: 'Bali Zoo Singapadu animals',
+          addr: 'Jl. Raya Singapadu, Singapadu, Sukawati, Gianyar',
+          desc: 'Animal encounters and feeding sessions, including smaller animals that suit young children. Check the current schedule and ticket options on the zoo website.',
+          tip: 'Go early when it is cooler and the animals are more active.' },
+        { time: '12:30 pm', name: 'Lunch and Ubud Art Market', q: UBUD_MKT, photos: 'Ubud Art Market',
+          addr: 'Jl. Raya Ubud, Ubud, Gianyar',
+          desc: 'Lunch in central Ubud, then browse the market for shopping and gifts. Add a dessert or cafe stop before moving on.',
+          tip: 'Bargain politely: start at about half the first price.' },
+        { time: '3:30 pm', name: 'Tegallalang Rice Terraces', q: TEGAL, photos: 'Tegallalang rice terraces',
+          addr: 'Jl. Raya Tegallalang, Tegallalang, Gianyar',
+          desc: 'Famous stepped paddy fields. Walk the upper paths only, about 30 minutes. The stairs down are steep and tiring to climb back.',
+          tip: 'A small entrance donation may apply. Swings and photo spots usually charge extra.' },
+        { time: '5:00 pm', name: 'Drive back to Canggu', q: INN,
+          desc: 'Dinner near the hotel and an early night.' }
+      ],
+      note: 'This is the longest day. If anyone is flagging, drop Tegallalang and head home after the market.'
+    },
+    {
+      id: 'day4', region: 'canggu', num: 4, date: 'Tue 22 Dec', scene: 'pool',
+      title: 'Slow pool day, yoga and shopping',
+      teaser: 'Pool in the cool morning, optional yoga for the adults, Canggu boutiques.',
+      chips: ['swim', 'yoga', 'shopping'],
+      stops: [
+        { time: 'Morning', name: 'Pool time while it is cool', q: INN,
+          desc: 'Keep an adult within arm\'s reach of both kids at all times.' },
+        { time: 'Mid-morning', name: 'Drop-in yoga (optional)',
+          links: [['The Practice', MAPS('The Practice Canggu yoga')], ['Serenity Eco Guesthouse', MAPS('Serenity Eco Guesthouse Canggu yoga')]],
+          desc: 'Two well-known Canggu studios. Check class times and book ahead in the holiday week.' },
+        { time: 'Afternoon', name: 'Canggu boutiques and dessert', q: 'boutique shops Canggu Bali', photos: 'Canggu boutique shopping',
+          desc: 'Browse concept stores and clothing boutiques, then a dessert stop. Shops are spread out, so go by car or taxi.' },
+        { time: 'Evening', name: 'Dinner and pack for tomorrow', q: 'restaurants near ' + INN,
+          desc: 'Early dinner, then pack. Check-out is tomorrow morning.' }
+      ],
+      note: 'A deliberate rest day. Resist the urge to fill it.'
+    },
+    {
+      id: 'day5', region: 'seminyak', num: 5, date: 'Wed 23 Dec', scene: 'pool',
+      title: 'Move to the villa',
+      teaser: 'Transfer to Seminyak, private pool, shopping at Seminyak Square.',
+      chips: ['hotel move', 'swim', 'shopping'],
+      route: { label: 'Open the transfer route in Google Maps', url: DIR(INN, VILLA) },
+      stops: [
+        { time: 'Morning', name: 'Check out and transfer to Seminyak', q: VILLA,
+          desc: 'About 30–45 minutes by car. Drop your bags at the villa if the room is not ready yet.' },
+        { time: 'Afternoon', name: "La Boutique Lux's Villas", q: VILLA, photos: "La Boutique Lux's Villas Seminyak",
+          addr: 'See your booking confirmation for the exact address',
+          desc: 'Settle in and enjoy the private pool.',
+          tip: 'Ask the villa about pool depth and whether it has a safety fence or gate.' },
+        { time: '4:00 pm', name: 'Seminyak Square', q: 'Seminyak Square', photos: 'Seminyak Square Bali',
+          addr: 'Jl. Kayu Aya, Seminyak, Kuta, Badung',
+          desc: 'A shopping and dining complex, with the boutiques of Jl. Kayu Aya and Jl. Oberoi nearby.' },
+        { time: 'Dinner', name: 'Dinner nearby', q: 'restaurants near Seminyak Square',
+          desc: 'Keep it easy and close to the villa.' }
+      ]
+    },
+    {
+      id: 'day6', region: 'seminyak', num: 6, date: 'Thu 24 Dec', scene: 'dessert',
+      title: 'Dessert crawl and Christmas Eve',
+      teaser: 'Cafe and dessert hopping on foot, a rest, then Christmas Eve dinner.',
+      chips: ['cafes', 'desserts', 'swim'],
+      stops: [
+        { time: 'Morning', name: 'Villa breakfast and pool', q: VILLA,
+          desc: 'A slow start with a swim before it gets hot.' },
+        { time: 'Late morning', name: 'Cafe and dessert hopping',
+          links: [['Revolver Espresso', MAPS('Revolver Espresso Seminyak')], ['Gelato Secrets', MAPS('Gelato Secrets Seminyak')]],
+          desc: 'Start with a coffee and pastry stop, then gelato at a second place. The stops are close together.',
+          tip: 'Pick two or three places to avoid sugar crashes.' },
+        { time: 'Afternoon', name: 'Rest at the villa', q: VILLA,
+          desc: 'Pool time while the kids swim under supervision. Adults can book a spa session.' },
+        { time: 'Evening', name: 'Christmas Eve dinner', q: 'Christmas Eve dinner Seminyak Bali', photos: 'Seminyak restaurants Christmas',
+          desc: 'Many restaurants run set menus tonight. Book a table as early as you can.' }
+      ]
+    },
+    {
+      id: 'day7', region: 'seminyak', num: 7, date: 'Fri 25 Dec', scene: 'birds',
+      title: 'Christmas Day: easy day or optional bird park',
+      teaser: 'Stay at the villa, or take a half-day driver trip to Bali Bird Park.',
+      chips: ['two options', 'animals', 'optional driver'],
+      route: { label: 'Open the Bird Park route in Google Maps (Option B)', url: DIR(VILLA, VILLA, [BIRD]) },
+      stops: [
+        { time: 'Option A', name: 'Stay put', q: VILLA,
+          desc: 'Pool, late brunch, a massage and Christmas dinner. No driver needed.' },
+        { time: 'Option B', name: 'Half-day to Bali Bird Park', q: BIRD, photos: 'Bali Bird Park Singapadu',
+          addr: 'Jl. Serma Cok Ngurah Gambir, Singapadu, Sukawati, Gianyar',
+          desc: 'Shaded walk-through aviaries, with bird feeding. It is in the same Singapadu area as Bali Zoo, so skip it if you loved the zoo on Monday. Back by 2 pm for the pool.',
+          tip: 'Check show and feeding times on the park website before you go.' }
+      ],
+      note: 'Traffic is heavy on 24–26 December. Decide the night before based on how the kids feel.'
+    },
+    {
+      id: 'day8', region: 'seminyak', num: 8, date: 'Sat 26 Dec', scene: 'sunset',
+      title: 'Last swim, then home',
+      teaser: 'Slow breakfast, last souvenirs and the transfer to the airport.',
+      chips: ['departure'],
+      route: { label: 'Open the airport route in Google Maps', url: DIR(VILLA, AIRPORT) },
+      stops: [
+        { time: 'Morning', name: 'Final swim and breakfast', q: VILLA,
+          desc: 'Ask the villa about late checkout so the kids can swim once more.' },
+        { time: 'Midday', name: 'Last-minute souvenirs', q: 'souvenir shop oleh-oleh near Seminyak Bali',
+          desc: 'Pick up snacks and gifts. Keep it short.' },
+        { time: 'Afternoon', name: 'Transfer to Ngurah Rai Airport (DPS)', q: AIRPORT, photos: AIRPORT,
+          addr: 'Jl. Raya Gusti Ngurah Rai, Tuban, Kuta, Badung',
+          desc: 'About 30–45 minutes from Seminyak, but allow much longer on a holiday weekend.',
+          tip: 'Work backwards from SQ945: be at the airport about 3 hours ahead, and leave the villa about 4 hours ahead.' }
+      ]
+    }
+  ];
+
+  /* ---------- Rendering ---------- */
+  function stopHTML(s) {
+    var links = s.links !== undefined ? s.links : (s.q ? [['Open in Google Maps', MAPS(s.q)]] : []);
+    var btns = links.map(function (l) {
+      return '<a class="btn" target="_blank" rel="noopener" href="' + l[1] + '">' + l[0].replace(/&/g, '&amp;') + '</a>';
+    }).join('');
+    if (s.photos) {
+      btns += '<a class="btn ghost" target="_blank" rel="noopener" href="' + PHOTOS(s.photos) + '">See photos</a>';
+    }
+    return '<li class="stop">' +
+      '<div class="time">' + s.time + '</div>' +
+      '<div class="info">' +
+        '<h4>' + s.name + '</h4>' +
+        '<p>' + s.desc + '</p>' +
+        (s.addr ? '<p class="addr">' + s.addr + '</p>' : '') +
+        (s.tip ? '<p class="tip">' + s.tip + '</p>' : '') +
+        (btns ? '<div class="btns">' + btns + '</div>' : '') +
+      '</div></li>';
+  }
+
+  function dayHTML(d) {
+    var chips = (d.chips || []).map(function (c) {
+      return '<span class="chip' + (/driver/.test(c) ? ' driver' : '') + '">' + c + '</span>';
+    }).join('');
+    var route = d.route
+      ? '<div class="btns route-btn-row"><a class="btn route" target="_blank" rel="noopener" href="' + d.route.url + '">' + d.route.label + '</a></div>'
+      : '';
+    return '<details class="day' + (d.driver ? ' driver-day' : '') + '" id="' + d.id + '">' +
+      '<summary>' +
+        '<div class="day-marker"><span class="num">' + d.num + '</span><span class="lbl">' + d.date + '</span></div>' +
+        '<div><div class="day-title">' + d.title + '</div>' +
+          '<div class="day-teaser">' + d.teaser + '</div>' +
+          (chips ? '<div class="chips">' + chips + '</div>' : '') + '</div>' +
+        '<span class="chev" aria-hidden="true"></span>' +
+      '</summary>' +
+      '<div class="day-body">' +
+        '<div class="scene">' + SCENES[d.scene](d.id) + '</div>' +
+        route +
+        '<ol class="stops">' + d.stops.map(stopHTML).join('') + '</ol>' +
+        (d.note ? '<p class="day-note">' + d.note + '</p>' : '') +
+      '</div></details>';
+  }
+
+  var mounts = {
+    canggu: document.getElementById('canggu-days'),
+    seminyak: document.getElementById('seminyak-days')
+  };
+  DAYS.forEach(function (d) { mounts[d.region].insertAdjacentHTML('beforeend', dayHTML(d)); });
+
+  /* Expand / collapse all */
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll('details.day')); };
+  var btn = document.getElementById('toggleAll');
+  btn.addEventListener('click', function () {
+    var anyClosed = all().some(function (d) { return !d.open; });
+    all().forEach(function (d) { d.open = anyClosed; });
+    btn.textContent = anyClosed ? 'Collapse all days' : 'Expand all days';
+  });
+
+  /* Open a day when linked directly, e.g. ...#day3 */
+  function openFromHash() {
+    var id = (location.hash || '').replace('#', '');
+    var el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+})();
+</script>
 
 </body>
 </html>
